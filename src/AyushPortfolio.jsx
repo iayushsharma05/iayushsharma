@@ -17,8 +17,12 @@ const GithubIcon = ({ size = 18 }) => (
 /* ═══════════════════════════════════════════════
    DATA
 ═══════════════════════════════════════════════ */
+
+import heroimg from "./assets/heroimg.png";
+
 const DATA = {
   name: "Ayush Sharma",
+  heroImage: heroimg,
   location: "India",
   CV: "https://drive.google.com/file/d/13sYj_7_VtIwVf93fRb_kG871E31Xhr4M/view?usp=sharing",
   email: "iayushsharma05@email.com",
@@ -70,7 +74,7 @@ const DATA = {
     {
       id: 4, title: "NICT Project", emoji: "🧾", category: "Fullstack",
       desc: "NICT website with contact form Enquiry and email integration using web3form. Built with React, Express, and Tailwind CSS for a responsive design.",
-      tech: ["React", "web3form", "Express", "Tailwind CSS","Vite"],
+      tech: ["React", "web3form", "Express", "Tailwind CSS", "Vite"],
       github: "https://github.com/iayushsharma05", live: "https://nictchd.vercel.app/", featured: true,
     }
   ],
@@ -388,6 +392,85 @@ function Hero({ t, dark }) {
   const w = useWindowWidth();
   const isMobile = w < 768;
 
+  const wrapRef = useRef(null);
+
+  const handleMove = (e) => {
+
+    const wrap = wrapRef.current;
+
+    if (!wrap) return;
+
+    const rect = wrap.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateY = ((x - centerX) / centerX) * 12;
+    const rotateX = -((y - centerY) / centerY) * 12;
+
+    wrap.style.setProperty("--rotateX", `${rotateX}deg`);
+    wrap.style.setProperty("--rotateY", `${rotateY}deg`);
+    wrap.style.setProperty("--translateY", "-6px");
+    wrap.style.setProperty("--scale", "1.03");
+
+  }
+
+
+  const handleLeave = () => {
+
+    const wrap = wrapRef.current;
+
+    wrap.style.setProperty("--rotateX", "0deg");
+    wrap.style.setProperty("--rotateY", "0deg");
+    wrap.style.setProperty("--translateY", "0px");
+    wrap.style.setProperty("--scale", "1");
+
+  }
+
+  const HeroPhoto = ({ size }) => (
+
+    <div ref={wrapRef}
+      className="hero-photo-wrap"
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{ position: "relative", width: size, display: "flex", justifyContent: "center" }}>
+      {/* soft glow blobs behind the cutout */}
+      <div className="hero-photo-glow" style={{
+        width: size * 0.9, height: size * 0.9,
+        background: "radial-gradient(circle, rgba(59,130,246,0.55), rgba(6,182,212,0.35) 55%, transparent 75%)",
+      }} />
+      <div className="hero-photo-glow" style={{
+        width: size * 0.7, height: size * 0.7,
+        background: "radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%)",
+        animationDelay: "0.6s",
+      }} />
+
+      {/* orbiting sparkle dots */}
+      <div className="hero-orbit" style={{ width: size * 1.15, height: size * 1.15 }}>
+        <span className="hero-sparkle" style={{ top: "6%", left: "48%", background: "#3b82f6" }} />
+        <span className="hero-sparkle" style={{ top: "50%", left: "2%", background: "#06b6d4", animationDelay: "0.7s" }} />
+        <span className="hero-sparkle" style={{ top: "50%", left: "94%", background: "#8b5cf6", animationDelay: "1.3s" }} />
+      </div>
+
+      <img
+        src={DATA.heroImage}
+        alt={DATA.name}
+        className="hero-photo-img"
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "auto",
+          objectFit: "contain",
+          background: "transparent",
+        }}
+      />
+    </div>
+  );
+
   return (
     <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", overflow: "hidden", paddingTop: 80 }}>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
@@ -404,6 +487,13 @@ function Hero({ t, dark }) {
               <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", animation: "pulseGreen 2s ease-in-out infinite" }} />
               <span style={{ fontSize: 11, fontWeight: 600, color: "#10b981", letterSpacing: 1 }}>AVAILABLE FOR WORK</span>
             </div>
+
+            {/* Hero image — floating cutout, mobile only, above the greeting text */}
+            {isMobile && (
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
+                <HeroPhoto size={220} />
+              </div>
+            )}
 
             <p style={{ fontFamily: "'Syne',sans-serif", fontSize: 12, fontWeight: 600, color: "#3b82f6", letterSpacing: 2, marginBottom: 10, textTransform: "uppercase" }}>Hello, I'm</p>
 
@@ -450,20 +540,43 @@ function Hero({ t, dark }) {
             </div>
           </div>
 
-          {/* Stat cards */}
-          <div className={isMobile ? "" : "floating"} style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(3,1fr)" : "1fr", gap: 10, minWidth: isMobile ? "auto" : 175 }}>
-            {[
-              { n: "3+", l: "Projects Built", icon: "💼" },
-              { n: "MERN", l: "Stack Expert", icon: "⚡" },
-              { n: "100%", l: "Passion Driven", icon: "🔥" },
-            ].map(({ n, l, icon }) => (
-              <div key={l} style={{ background: t.bgCard, border: `1px solid ${t.border}`, borderRadius: 14, padding: isMobile ? "12px 8px" : "20px 20px", backdropFilter: "blur(12px)", textAlign: "center" }}>
-                <div style={{ fontSize: isMobile ? 16 : 22, marginBottom: 3 }}>{icon}</div>
-                <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: isMobile ? 16 : 24, background: "linear-gradient(135deg,#3b82f6,#06b6d4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>{n}</div>
-                <div style={{ fontSize: isMobile ? 9.5 : 11.5, color: t.muted, marginTop: 3, fontWeight: 500 }}>{l}</div>
+          {/* Right column: floating cutout image (desktop) + stat cards */}
+          {!isMobile && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+              <HeroPhoto size={300} />
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, minWidth: 175, width: "100%" }}>
+                {[
+                  { n: "3+", l: "Projects Built", icon: "💼" },
+                  { n: "MERN", l: "Stack Expert", icon: "⚡" },
+                  { n: "100%", l: "Passion Driven", icon: "🔥" },
+                ].map(({ n, l, icon }) => (
+                  <div key={l} style={{ background: t.bgCard, border: `1px solid ${t.border}`, borderRadius: 14, padding: "20px 20px", backdropFilter: "blur(12px)", textAlign: "center" }}>
+                    <div style={{ fontSize: 22, marginBottom: 3 }}>{icon}</div>
+                    <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 24, background: "linear-gradient(135deg,#3b82f6,#06b6d4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>{n}</div>
+                    <div style={{ fontSize: 11.5, color: t.muted, marginTop: 3, fontWeight: 500 }}>{l}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
+
+          {/* Stat cards on mobile stay as their own row, unchanged */}
+          {isMobile && (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10, minWidth: "auto" }}>
+              {[
+                { n: "3+", l: "Projects Built", icon: "💼" },
+                { n: "MERN", l: "Stack Expert", icon: "⚡" },
+                { n: "100%", l: "Passion Driven", icon: "🔥" },
+              ].map(({ n, l, icon }) => (
+                <div key={l} style={{ background: t.bgCard, border: `1px solid ${t.border}`, borderRadius: 14, padding: "12px 8px", backdropFilter: "blur(12px)", textAlign: "center" }}>
+                  <div style={{ fontSize: 16, marginBottom: 3 }}>{icon}</div>
+                  <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 800, fontSize: 16, background: "linear-gradient(135deg,#3b82f6,#06b6d4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1 }}>{n}</div>
+                  <div style={{ fontSize: 9.5, color: t.muted, marginTop: 3, fontWeight: 500 }}>{l}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -476,6 +589,8 @@ function Hero({ t, dark }) {
     </section>
   );
 }
+
+
 
 /* ═══════════════════════════════════════════════
    ABOUT
@@ -726,18 +841,46 @@ function Journey({ t, dark }) {
 /* ═══════════════════════════════════════════════
    CONTACT
 ═══════════════════════════════════════════════ */
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
 function Contact({ t }) {
   const [ref, inView] = useInView();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const w = useWindowWidth();
   const isMobile = w < 768;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 3500);
-    setForm({ name: "", email: "", message: "" });
+    setStatus("sending");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          subject: `New message from ${form.name} — Portfolio Contact Form`,
+        }),
+      });
+
+      const result = await res.json();
+
+      if (result.success) {
+        setStatus("sent");
+        setForm({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 4000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 4000);
+      }
+    } catch (err) {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 4000);
+    }
   };
 
   const inputStyle = {
@@ -783,12 +926,26 @@ function Contact({ t }) {
           <div style={{ opacity: inView ? 1 : 0, transform: inView ? "none" : "translateY(18px)", transition: "all 0.6s ease 0.15s" }}>
             <div style={{ background: t.bgCard, border: `1px solid ${t.border}`, borderRadius: 18, padding: isMobile ? "22px 18px" : "30px 26px" }}>
               <h3 style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: 18, color: t.text, marginBottom: 22 }}>Send a Message</h3>
-              {sent && (
+
+              {status === "sent" && (
                 <div style={{ background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 10, padding: "10px 14px", marginBottom: 16, color: "#10b981", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 7 }}>
                   <FiCheckCircle size={14} /> Message sent! I'll reply soon.
                 </div>
               )}
+              {status === "error" && (
+                <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 10, padding: "10px 14px", marginBottom: 16, color: "#ef4444", fontSize: 13, fontWeight: 500, display: "flex", alignItems: "center", gap: 7 }}>
+                  Something went wrong. Please try again or email me directly.
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 15 }}>
+
+                <div class="h-captcha" data-captcha="true"
+                  data-lang="de"
+                  data-theme="dark"
+                  data-onload="myFunction"
+                  data-render="explicit"
+                  data-size="compact"></div>
                 <div>
                   <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: t.muted, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.8 }}>Your Name</label>
                   <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required placeholder="Enter Your Name" style={inputStyle}
@@ -807,8 +964,8 @@ function Contact({ t }) {
                     onFocus={e => e.target.style.borderColor = "#3b82f6"}
                     onBlur={e => e.target.style.borderColor = t.border} />
                 </div>
-                <button type="submit" className="btn-primary" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
-                  <FiSend size={15} /> Send Message
+                <button type="submit" disabled={status === "sending"} className="btn-primary" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: status === "sending" ? "not-allowed" : "pointer", opacity: status === "sending" ? 0.7 : 1 }}>
+                  <FiSend size={15} /> {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
               </form>
             </div>

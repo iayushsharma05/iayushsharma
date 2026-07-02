@@ -1,13 +1,535 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ayush-portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml"
+    href="https://media.licdn.com/dms/image/v2/D5603AQGomZXUcY6pYQ/profile-displayphoto-scale_400_400/B56Z3J5QdZGgAg-/0/1777208738399?e=1784764800&v=beta&t=isP9bmikwQyeKjTlE_UO19kNPWZVlu0K4NIOruQDMgY" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ayush-portfolio</title>
+
+
+  <style>
+
+/*==================================================
+            HERO PHOTO WRAPPER
+==================================================*/
+
+.hero-photo-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    perspective:1800px;
+    transform-style:preserve-3d;
+    isolation:isolate;
+
+    --rotateX:0deg;
+    --rotateY:0deg;
+    --translateY:0px;
+    --scale:1;
+
+    overflow:visible;
+}
+
+/*==================================================
+                GRADIENT AURA
+==================================================*/
+
+.hero-photo-wrap::before{
+    content:"";
+
+    position:absolute;
+    inset:-70px;
+
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+        from 0deg,
+        rgba(59,130,246,.25),
+        rgba(6,182,212,.20),
+        rgba(168,85,247,.22),
+        rgba(59,130,246,.25)
+    );
+
+    filter:blur(65px);
+
+    animation:
+        auraRotate 18s linear infinite,
+        auraPulse 7s ease-in-out infinite;
+
+    z-index:-2;
+}
+
+.hero-photo-wrap::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120%;
+    height:120%;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,.18),
+    transparent 65%);
+
+    filter:blur(45px);
+
+    animation:
+        breathingLight 6s ease-in-out infinite;
+
+    z-index:-1;
+
+}
+
+
+/*==================================================
+                  MAIN GLOW
+==================================================*/
+
+.hero-photo-glow{
+
+    position:absolute;
+
+    width:90%;
+    height:90%;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(59,130,246,.55),
+
+    rgba(0,212,255,.18),
+
+    transparent 75%);
+
+    filter:blur(40px);
+
+    animation:
+        glowMove 8s ease-in-out infinite;
+
+}
+
+
+/*==================================================
+                    IMAGE
+==================================================*/
+
+.hero-photo-img{
+
+    position:relative;
+
+    width:100%;
+    height:auto;
+
+    object-fit:contain;
+
+    z-index:5;
+
+    transform-style:preserve-3d;
+
+    will-change:transform;
+
+    transform:
+
+    rotateX(var(--rotateX))
+
+    rotateY(var(--rotateY))
+
+    translateY(var(--translateY))
+
+    scale(var(--scale));
+
+    transition:
+
+    transform .55s cubic-bezier(.22,1,.36,1),
+
+    filter .55s,
+
+    box-shadow .55s;
+
+    filter:
+
+    drop-shadow(0 25px 60px rgba(0,0,0,.28));
+
+    animation:
+
+    cinematicFloat 8s cubic-bezier(.445,.05,.55,.95) infinite;
+
+    -webkit-mask-image:
+    linear-gradient(
+    to bottom,
+    black 72%,
+    rgba(0,0,0,.95) 82%,
+    rgba(0,0,0,.45) 92%,
+    transparent);
+
+    mask-image:
+    linear-gradient(
+    to bottom,
+    black 72%,
+    rgba(0,0,0,.95) 82%,
+    rgba(0,0,0,.45) 92%,
+    transparent);
+
+}
+
+
+/*==================================================
+                 HOVER EFFECT
+==================================================*/
+
+.hero-photo-wrap:hover .hero-photo-img{
+
+    filter:
+
+    brightness(1.05)
+
+    saturate(1.1)
+
+    drop-shadow(0 45px 100px rgba(59,130,246,.45));
+
+    border-radius:50px;
+
+    transform:
+
+    rotateX(calc(var(--rotateX) * 1.2))
+
+    rotateY(calc(var(--rotateY) * 1.2))
+
+    translateY(-12px)
+
+    scale(1.03);
+
+}
+
+
+.hero-photo-wrap:hover .hero-photo-glow{
+
+    filter:blur(55px);
+
+}
+
+
+/*==================================================
+                ORBIT
+==================================================*/
+
+.hero-orbit{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    animation:
+    orbitRotate 22s linear infinite;
+
+}
+
+.hero-sparkle{
+
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+    0 0 8px white,
+
+    0 0 20px currentColor;
+
+    animation:
+    twinkle 3s ease-in-out infinite;
+
+}
+
+
+/*==================================================
+                  ANIMATIONS
+==================================================*/
+
+@keyframes cinematicFloat{
+
+0%{
+
+transform:
+
+rotateX(var(--rotateX))
+
+rotateY(var(--rotateY))
+
+translateY(0)
+
+translateX(0)
+
+rotateZ(0deg)
+
+scale(var(--scale));
+
+}
+
+25%{
+
+transform:
+
+rotateX(calc(var(--rotateX) + 1deg))
+
+rotateY(calc(var(--rotateY) - 1deg))
+
+translateY(-10px)
+
+translateX(4px)
+
+rotateZ(-1deg)
+
+scale(calc(var(--scale) + .01));
+
+}
+
+50%{
+
+transform:
+
+rotateX(calc(var(--rotateX) - 1deg))
+
+rotateY(calc(var(--rotateY) + 1deg))
+
+translateY(-22px)
+
+translateX(0)
+
+rotateZ(1deg)
+
+scale(calc(var(--scale) + .025));
+
+}
+
+75%{
+
+transform:
+
+rotateX(calc(var(--rotateX) + .5deg))
+
+rotateY(calc(var(--rotateY) - .5deg))
+
+translateY(-8px)
+
+translateX(-4px)
+
+rotateZ(-.5deg)
+
+scale(calc(var(--scale)+.01));
+
+}
+
+100%{
+
+transform:
+
+rotateX(var(--rotateX))
+
+rotateY(var(--rotateY))
+
+translateY(0)
+
+translateX(0)
+
+rotateZ(0)
+
+scale(var(--scale));
+
+}
+
+}
+
+
+@keyframes glowMove{
+
+0%,100%{
+
+transform:
+translate(-8px,0) scale(1);
+
+opacity:.55;
+
+}
+
+50%{
+
+transform:
+translate(8px,-8px) scale(1.18);
+
+opacity:1;
+
+}
+
+}
+
+
+@keyframes auraRotate{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+@keyframes auraPulse{
+
+0%,100%{
+
+transform:scale(1);
+
+opacity:.5;
+
+}
+
+50%{
+
+transform:scale(1.12);
+
+opacity:1;
+
+}
+
+}
+
+
+@keyframes breathingLight{
+
+0%,100%{
+
+transform:scale(1);
+
+opacity:.35;
+
+}
+
+50%{
+
+transform:scale(1.2);
+
+opacity:.8;
+
+}
+
+}
+
+
+@keyframes orbitRotate{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(-360deg);
+
+}
+
+}
+
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.3;
+
+transform:scale(.6);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.6);
+
+}
+
+}
+
+
+/*==================================================
+                MOBILE
+==================================================*/
+
+@media(max-width:768px){
+
+.hero-photo-wrap{
+
+perspective:1200px;
+
+}
+
+.hero-photo-img{
+
+animation-duration:9s;
+
+filter:
+
+drop-shadow(0 18px 45px rgba(0,0,0,.25));
+
+}
+
+.hero-photo-wrap::before{
+
+filter:blur(45px);
+
+}
+
+.hero-photo-wrap::after{
+
+display:none;
+
+}
+
+.hero-photo-glow{
+
+filter:blur(28px);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+<!--  Step 2: Add the Web3Forms script -->
+<script src="https://web3forms.com/client/script.js" async defer></script>
+
 </html>
