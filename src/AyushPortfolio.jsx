@@ -7,6 +7,9 @@ import {
 } from "react-icons/fi";
 import { FiLinkedin } from "react-icons/fi";
 
+// import HCaptcha from '@hcaptcha/react-hcaptcha';
+
+
 const GithubIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -890,6 +893,17 @@ function Contact({ t }) {
     outline: "none", transition: "border-color 0.2s",
   };
 
+
+
+  ////////////Captcha Integration///////////
+
+  const onHCaptchaChange = (token) => {
+    setValue("h-captcha-response", token);
+  };
+
+
+
+
   return (
     <section id="contact" ref={ref} style={{ padding: isMobile ? "70px 0" : "100px 0" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 20px" : "0 32px" }}>
@@ -938,14 +952,9 @@ function Contact({ t }) {
                 </div>
               )}
 
+
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 15 }}>
 
-                <div class="h-captcha" data-captcha="true"
-                  data-lang="de"
-                  data-theme="dark"
-                  data-onload="myFunction"
-                  data-render="explicit"
-                  data-size="compact"></div>
                 <div>
                   <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: t.muted, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.8 }}>Your Name</label>
                   <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required placeholder="Enter Your Name" style={inputStyle}
@@ -967,6 +976,14 @@ function Contact({ t }) {
                 <button type="submit" disabled={status === "sending"} className="btn-primary" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "12px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: status === "sending" ? "not-allowed" : "pointer", opacity: status === "sending" ? 0.7 : 1 }}>
                   <FiSend size={15} /> {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
+
+                {/* <HCaptcha
+                  sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                  reCaptchaCompat={false}
+                  onVerify={onHCaptchaChange}
+                /> */}
+
+
               </form>
             </div>
           </div>
