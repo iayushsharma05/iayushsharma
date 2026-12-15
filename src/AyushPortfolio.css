@@ -655,6 +655,70 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .credential-issuer { font-size: 5px; }
   .footer-links > a:not(.footer-top) { width: 25px; height: 25px; }
 }
+
+.site :is(.wordmark, .nav-link) { font-size: 12px; }
+.site .nav-connect { font-size: 11px; }
+.site :is(.hero-overline, .hero-coordinate, .hero-art__index, .hero-art-caption, .hero-vertical-label, .hero-scroll, .hero-nameplate, .hero-nameplate i) { font-size: 10px; }
+.site .hero-intro { font-size: 16px; }
+.site .hero-footnote p { font-size: 11px; }
+.site .tech-float { font-size: 10px; }
+.site .identity-marquee__item { font-size: 10px; }
+.site .section-heading__meta { font-size: 10px; }
+.site .section-heading > p { font-size: 15px; }
+.site .about-statement > .about-followup { font-size: 13px; }
+.site :is(.about-signoff, .about-coordinate > span, .mini-index, .about-ribbon, .editorial-link) { font-size: 10px; }
+.site .about-coordinate strong { font-size: 17px; }
+.site .about-aside__copy > p { font-size: 19px; }
+.site .skill-orbit__core > span { font-size: 9px; }
+.site :is(.skill-badge, .skill-tab) { font-size: 10px; }
+.site :is(.orbit-caption, .skill-detail__type, .skill-category-note) { font-size: 9px; }
+.site .skill-detail p { font-size: 13px; }
+.site .projects-toolbar__count { font-size: 9px; }
+.site .project-filter { font-size: 10px; }
+.site .project-row__topline { font-size: 9px; }
+.site .project-row__info > p { font-size: 14px; }
+.site :is(.project-featured, .project-tech > span, .project-actions a) { font-size: 9px; }
+.site :is(.education-aside-note, .education-entry__head, .education-marker, .pursuing-pill, .education-entry__index) { font-size: 10px; }
+.site .education-institution { font-size: 14px; }
+.site .education-university { font-size: 12px; }
+.site .education-description { font-size: 13px; }
+.site :is(.experience-year, .experience-node) { font-size: 10px; }
+.site .experience-entry__copy h3 { font-size: 16px; }
+.site .experience-entry__copy > p { font-size: 13px; }
+.site .credential-code { font-size: 9px; }
+.site .credential-row h3 { font-size: 15px; }
+.site :is(.credential-issuer, .credential-year) { font-size: 10px; }
+.site .contact-copy > p { font-size: 14px; }
+.site .contact-email { font-size: 11px; }
+.site .availability { font-size: 9px; }
+.site .contact-form__top { font-size: 9px; }
+.site .contact-form__top > span:last-child { font-size: 8px; }
+.site .contact-form label { font-size: 10px; }
+.site .contact-form input, .site .contact-form textarea { font-size: 14px; }
+.site .contact-submit { font-size: 10px; }
+.site .form-message { font-size: 12px; }
+.site :is(.footer-caption, .footer-top) { font-size: 9px; }
+.site .footer-wordmark { font-size: 12px; }
+.site .footer-copyright { font-size: 8px; }
+
+@media (max-width: 760px) {
+  .site .nav-link, .site .nav-link:nth-child(6) { font-size: 20px; }
+  .site :is(.hero-nameplate, .hero-nameplate i) { font-size: 9px; }
+  .site .about-ribbon { font-size: 9px; }
+  .site .education-intro > p { font-size: 16px; }
+  .site .experience-aside > p { font-size: 17px; }
+  .site .experience-entry__copy h3 { font-size: 15px; }
+  .site .experience-entry__copy > p { font-size: 12px; }
+  .site .credential-row h3 { font-size: 13px; }
+  .site .credential-issuer { font-size: 9px; }
+  .site .credential-year { font-size: 9px; }
+}
+
+@media (max-width: 390px) {
+  .site .credential-row h3 { font-size: 12px; }
+  .site .credential-issuer { font-size: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
