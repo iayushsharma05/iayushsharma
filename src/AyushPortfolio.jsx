@@ -794,29 +794,26 @@ function Contact() {
     setErrorMessage("");
 
     try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
-      if (!accessKey) throw new Error("The contact form is not configured. Please email me directly.");
+      const scriptUrl = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim();
+      if (!scriptUrl) throw new Error("The contact form is not configured. Please email me directly.");
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(scriptUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
+        body: new URLSearchParams({
           name: form.name,
           email: form.email,
           message: form.message,
-          subject: `New message from ${form.name} — Portfolio Contact Form`,
         }),
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
-        throw new Error(typeof result.message === "string" ? result.message : `Message could not be sent (HTTP ${response.status}).`);
+        throw new Error(typeof result.error === "string" ? result.error : `Message could not be sent (HTTP ${response.status}).`);
       }
 
       setStatus("sent");
       setForm({ name: "", email: "", message: "" });
     } catch (error) {
-      console.error("Web3Forms submission failed:", error);
+      console.error("Google Sheets submission failed:", error);
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again or email me directly.");
       setStatus("error");
     }
